@@ -1,0 +1,17 @@
+query getDataProductHistory($uniqueId: String!, $input: SearchAcrossEntitiesInput!) {
+    getDataProductHistory(uniqueId: $uniqueId, input: $input) {
+       productVersion
+       productActivity {
+           eventType
+           AuditStamp {
+               time
+               actor
+           }
+           user {
+               ...CorpUserFields
+           }
+           comment
+           notes
+       }
+    }
+}

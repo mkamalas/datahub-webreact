@@ -1,0 +1,26 @@
+query getDFDataUsageRights($urn: String!) {
+    dfDataUsageRights(urn: $urn) {
+        ...dfDataUsageRightsFields
+    }
+}
+
+mutation updateDFDataUsageRights($urn: String!, $input: DFDataUsageRightsUpdateInput!) {
+    updateDFDataUsageRights(urn: $urn, input: $input) {
+        ...dfDataUsageRightsFields
+    }
+}
+
+mutation createDURAndSubscription($name: String!, $dfDataUsageRightsUpdateInput: DFDataUsageRightsUpdateInput!, $dfSubscriptionUpdateInput: DFSubscriptionUpdateInput!) {
+    createDURAndSubscription(name: $name, dfDataUsageRightsUpdateInput: $dfDataUsageRightsUpdateInput, dfSubscriptionUpdateInput: $dfSubscriptionUpdateInput) {
+        ...dfSubscriptionFields
+   }
+}
+
+mutation createDfSubscriptionBundle($name: String!, $dfDataUsageRightsUpdateInput: DFDataUsageRightsUpdateInput!, $dfSubscriptionUpdateInputs: [DFSubscriptionUpdateInput!]!) {
+    createDfSubscriptionBundle(name: $name, dfDataUsageRightsUpdateInput: $dfDataUsageRightsUpdateInput, dfSubscriptionUpdateInputs: $dfSubscriptionUpdateInputs) {
+        dfSubscriptionBundle{
+            ...dfSubscriptionBundleFields
+        }
+        attachmentError
+    }
+}

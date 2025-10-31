@@ -1,0 +1,65 @@
+query exportGlossaryNode($urn: String!) {
+  glossaryNode(urn: $urn) {
+    urn
+    relationships(
+      input: {
+        types: ["IsPartOf"]
+        direction: INCOMING
+        start: 0
+        count: 10000
+      }
+    ) {
+      relationships {
+        entity {
+          urn
+          ... on GlossaryTerm {
+            urn
+            properties {
+              name
+              description
+              termSource
+              sourceUrl
+              sourceRef
+              customProperties {
+                key
+                value
+              }
+            }
+            ownership {
+              owners {
+                owner {
+                  ... on CorpUser {
+                    urn
+                    username
+                  }
+                  ... on CorpGroup {
+                        urn
+                        name
+                    }
+                }
+                type
+              }
+            }
+            relationships(
+              input: {
+                types: ["HasA", "IsA"]
+                direction: OUTGOING
+                start: 0
+                count: 10000
+              }
+            ) {
+              relationships {
+                entity {
+                  urn
+                  ... on GlossaryTerm {
+                    urn
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

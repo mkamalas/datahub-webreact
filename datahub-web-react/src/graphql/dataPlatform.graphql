@@ -1,0 +1,54 @@
+query getDataPlatform($urn: String!) {
+    dataPlatform(urn: $urn) {
+        urn
+        type
+        ...platformFields
+    }
+}
+
+query getResourceGroups($getByAskId: Boolean, $askId: String, $userUrn: String) {
+    getResourceGroups(getByAskId: $getByAskId, askId: $askId, userUrn: $userUrn) {
+        ...resourceGroupFields
+    }
+}
+
+query getAideApplications($userUrn: String) {
+    getAideApplications(userUrn: $userUrn)
+}
+
+
+query getDataPlatforms($urns: [String!]!) {
+    entities(urns: $urns) {
+        ... on DataPlatform {
+            ...platformFields
+        }
+    }
+}
+
+query getDCAPAssociatedPolicies($input: GetDCAPAssociatedPoliciesInput!) {
+    getDCAPAssociatedPolicies(input: $input) {
+        policies {
+            tag
+            resource {
+                dataSystem
+                database
+                schema
+                table
+                column
+            }
+            policy_summary {
+                id
+                name
+                description
+            }
+        }
+    }
+}
+
+query getDataProductsForDCAP($urns: [String!]!) {
+    entities(urns: $urns) {
+        ... on DataProduct {
+            ...DCAPProductFields
+        }
+    }
+}

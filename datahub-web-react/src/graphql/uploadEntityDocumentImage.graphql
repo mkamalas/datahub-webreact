@@ -1,0 +1,3 @@
+mutation uploadEntityDocumentImage($input: UploadEntityDocumentImageInput!) {
+    uploadEntityDocumentImage(input: $input)
+}

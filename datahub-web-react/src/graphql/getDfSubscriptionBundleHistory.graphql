@@ -1,0 +1,17 @@
+query getDfSubscriptionBundleHistory($uniqueId: String!, $input: SearchAcrossEntitiesInput!) {
+    getDfSubscriptionBundleHistory(uniqueId: $uniqueId, input: $input) {
+       bundleActivity {
+           eventType
+           AuditStamp {
+               time
+               actor
+           }
+           user {
+               ...CorpUserFields
+           }
+           userRole
+           comment
+           notes
+       }
+    }
+}

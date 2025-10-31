@@ -1,0 +1,42 @@
+import { Icon } from '@components';
+import { Input } from 'antd';
+import React from 'react';
+import styled from 'styled-components';
+
+import { ANTD_GRAY } from '@app/entity/shared/constants';
+import AddPropertyButton from '@app/entity/shared/tabs/Properties/AddPropertyButton';
+import { Maybe, StructuredProperties } from '@src/types.generated';
+
+const StyledInput = styled(Input)`
+    max-width: 300px;
+    border-radius: 4px;
+    border: 1px solid #595959;
+`;
+
+const TableHeader = styled.div`
+    padding: 8px 16px;
+    border-bottom: 1px solid ${ANTD_GRAY[4.5]};
+    display: flex;
+    justify-content: space-between;
+`;
+
+interface Props {
+    setFilterText: (text: string) => void;
+    fieldUrn?: string;
+    fieldProperties?: Maybe<StructuredProperties>;
+    refetch?: () => void;
+}
+
+export default function TabHeader({ setFilterText, fieldUrn, fieldProperties, refetch }: Props) {
+    return (
+        <TableHeader>
+            <StyledInput
+                placeholder="Search in properties..."
+                onChange={(e) => setFilterText(e.target.value)}
+                allowClear
+                prefix={<Icon icon="MagnifyingGlass" source="phosphor" />}
+            />
+            <AddPropertyButton fieldUrn={fieldUrn} fieldProperties={fieldProperties} refetch={refetch} />
+        </TableHeader>
+    );
+}

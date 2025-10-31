@@ -1,0 +1,62 @@
+query getApprovalProgress($rootTaskGroupUrn: String!, $parentTaskGroupUrn: String, $parentUrn: String) {
+    getApprovalProgress(rootTaskGroupUrn: $rootTaskGroupUrn, parentTaskGroupUrn: $parentTaskGroupUrn, parentUrn: $parentUrn) {
+        ...approvalProgress
+        children {
+            ...approvalProgress
+            children {
+                ...approvalProgress
+                children {
+                    ...approvalProgress
+                    children {
+                        ...approvalProgress
+                        children {
+                            ...approvalProgress
+                            children {
+                                ...approvalProgress
+                                children {
+                                    ...approvalProgress
+                                    children {
+                                        ...approvalProgress
+                                        children {
+                                            ...approvalProgress
+                                            children {
+                                                ...approvalProgress
+                                                children {
+                                                    ...approvalProgress
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fragment approvalProgress on ApprovalProgress {
+    approverGroup {
+        isEntity
+        entity {
+            ... on CorpUser {
+                urn
+                username
+            }
+            ... on CorpGroup {
+                urn
+                name
+            }
+        }
+        subject
+        conditionType
+    }
+    parentUrn
+    taskGroupUrn
+    approvalStatus
+    approvalsReceived
+    totalApprovals
+    decisionDate
+}

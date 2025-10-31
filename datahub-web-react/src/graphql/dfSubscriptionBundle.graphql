@@ -1,0 +1,79 @@
+query getDfSubscriptionBundle($urn: String!) {
+    dfSubscriptionBundle(urn: $urn) {
+     ...dfSubscriptionBundleFields
+     info {
+        associatedSubscriptions {
+            approvalProperties {
+                ApprovalStatus
+                UniqueId
+                ApproverRole
+                changeRequestEvent
+                PendingDays
+                SubmissionDate
+                pendingRequests
+                approvalType
+            }
+            approvals {
+                taskGroups {
+                    urn
+                    ... on TaskGroup {
+                        info {
+                           taskGroupType
+                        }
+                    }
+                }
+            }
+            dfSubscriptionExtensions {
+            ...dfSubscriptionExtensionsFields
+            }
+            dfSubscriptionUpgrades {
+                ...dfSubscriptionUpgradesFields
+            }
+            dfSubscriptionMVP {
+                ...nonRecursiveDfSubscriptionMVPFields
+            }
+        }
+    }
+    approvalProperties {
+        ApprovalStatus
+        UniqueId
+        ApproverRole
+        changeRequestEvent
+        PendingDays
+        SubmissionDate
+        pendingRequests
+        approvalType
+    }
+     taskGroups: relationships(
+                    input: { types: ["ChildOfEntity"], direction: INCOMING, start: 0, count: 1000 }
+        ) {
+            relationships {
+                entity {
+                    ... on TaskGroup {
+                        ...nonRecursiveTaskGroupFields
+                    }
+                }
+            }
+        }
+  }
+}
+
+query getTaskGroupInfo($input: SearchAcrossEntitiesInput!) {
+    search(input: $input) {
+        searchResults {
+            entity {
+                ... on TaskGroup {
+                    info {
+                        taskGroupType
+                        taskGroupStatus
+                        decision
+                    }
+                }
+            }
+        }
+    }
+}
+
+mutation updateDFSubscriptionBundleUpgradeExtend($urn: String!, $input: DFSubscriptionBundleUpgradeExtendInput){
+    updateDFSubscriptionBundleUpgradeExtend(urn: $urn, input: $input)
+}

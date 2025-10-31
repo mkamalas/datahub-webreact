@@ -1,0 +1,41 @@
+import { useMemo } from 'react';
+
+import useAggregationsQuery from '@app/search/sidebar/useAggregationsQuery';
+import { ENTITY_FILTER_NAME } from '@app/search/utils/constants';
+import {checkMLEnrichmentFlow} from "./BrowseContext";
+
+type Props = {
+    skip: boolean;
+    isDatasetSelection?: boolean;
+};
+
+const useSidebarEntities = ({ skip, isDatasetSelection }: Props) => {
+    const isMLEnrichmentsFlow = checkMLEnrichmentFlow();
+    const {
+        error: filteredError,
+        entityAggregations: filteredAggs,
+        retry: retryFilteredAggs,
+    } = useAggregationsQuery({
+        skip,
+        facets: [ENTITY_FILTER_NAME],
+        isDatasetSelection: isDatasetSelection || false,
+        isMLEnrichmentsFlow,
+    });
+
+    const { error: baseError, entityAggregations: baseAggs } = useAggregationsQuery({
+        skip,
+        facets: [ENTITY_FILTER_NAME],
+        excludeFilters: true,
+        isMLEnrichmentsFlow,
+    });
+
+    const result = useMemo(() => {
+        if (filteredError || baseError) return filteredAggs; // Fallback to filtered aggs on any error
+        if (!filteredAggs || !baseAggs) return null; // If we're loading one of the queries, wait to render
+        return filteredAggs.filter((agg) => baseAggs.some((base) => base.value === agg.value && !!base.count));
+    }, [baseAggs, baseError, filteredAggs, filteredError]);
+
+    return { error: filteredError, entityAggregations: result, retry: retryFilteredAggs } as const;
+};
+
+export default useSidebarEntities;

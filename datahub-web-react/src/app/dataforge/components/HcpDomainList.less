@@ -1,0 +1,339 @@
+@import "../../../../node_modules/antd/dist/antd.less";
+@import "../../../DataForge.less";
+
+.DomainCard {
+    .ant-card-head-title {
+        font-family: "Enterprise Sans VF";
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22px;
+        text-align: left;
+        color: #000000D9;
+    }
+    border: 1px solid #E6E6E6;
+    border-radius: 8px !important;
+    width: 1280px;
+    padding-bottom: 20px;
+}
+
+.DomainSection {
+    min-width: 1280px;
+    padding-bottom: 10px;
+    padding-top: 30px;
+}
+.DomainSectionTitle {
+    font-family: "Enterprise Sans VF";
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 600; 
+    color: black;
+    float: left;
+}
+
+.DomainSwitch {
+    float: right;
+    font-family: Graphik UHG;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #000000D9;
+    .ant-switch {
+        margin-right: 5px;
+    }
+}
+
+.DescShow {
+    display: inline;
+    font-family: Enterprise Sans VF;
+    font-size: 14px;
+    font-weight: 500 !important;
+    line-height: 22px;
+    color: #0066F5;
+    .ant-btn {
+        padding: 0px 0px 0px 5px !important;
+        margin: 0px !important;
+    }
+
+    span:last-child {
+        font-family: Enterprise Sans VF;
+        font-size: 14px;
+        font-weight: 500 !important;
+        line-height: 22px;
+        color: #0066F5;
+    }
+}
+
+.DomainDefinitionCard {
+    height: 100%;
+    padding: 16px 24px 16px 24px;
+    border-radius: 8px 0px 0px 0px !important;
+    border: 1px solid #D9D9D9 !important;
+    opacity: 0px;
+
+    .ant-btn {
+        display: block;
+        margin: 0px !important;
+        padding-top: 10px !important;
+    }
+    .ant-card-body {
+        padding-top: 0px;
+        //styleName: Body/regular;
+        font-family: Enterprise Sans VF !important;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22px;
+        text-align: left;
+        color: #000000D9;
+
+    }
+    .SubdomainLink {
+        color: #0066F5;
+        font-family: Enterprise Sans VF;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 22px;
+        text-align: center;
+    }
+    .DomainTitle {
+        button {
+            padding: 0px;
+            margin: 0px;
+        }
+        span:last-child {
+            font-family: Enterprise Sans VF;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 22px;
+            text-align: left;
+            color: #000000D9;
+        }
+    }
+}
+
+.SubdomainDefn {
+    height: 100%;
+    border: 1px solid #D9D9D9 !important;
+    border-radius: 8px 0px 0px 0px !important;
+    .BrowseLink {
+        padding: 0px !important;
+        margin: 0px !important;
+        font-family: Enterprise Sans VF;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        line-height: 22px;
+        text-align: center;
+        color: #0066F5;
+    }
+    .NoEntity {
+        background: #E6F7FF;
+        width: 328px;
+        margin: 9px 0px 9px 0px;
+        padding: 10px;
+        border-radius: 2px 0px 0px 0px;
+        border: 1px 0px 0px 0px;
+        opacity: 0px;
+        border: 1px solid #91D5FF;
+        font-family: Enterprise Sans VF;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22px;
+        text-align: left;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+
+        .NoEntitySuggestion {
+            padding-left: 20px;
+            font-family: Enterprise Sans VF;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 22px;
+            color: #0066F5;
+            .anticon {
+                padding-left: 5px;
+                vertical-align: middle;
+            }
+        }
+        .NoEntitySuggestionDiv {
+            font-family: Enterprise Sans VF;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 22px;
+            color: #0066F5;
+            .anticon {
+                padding-left: 5px;
+                vertical-align: middle;
+            }
+        }
+    }
+}
+.SubdomainCard {
+    .BackToDomain {
+        font-family: Graphik UHG;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 22px;
+        color: #0066F5;
+
+    }
+    .ant-card-head {
+        border: 0px;
+    }
+    .ant-card-body {
+        padding-top: 0px;
+        font-family: Enterprise Sans VF;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22px;
+        text-align: left;
+        color: #000000D9;
+    }
+
+    .SubdomainHeader {
+        padding-top: 20px;
+        span:last-child {
+            font-family: "Enterprise Sans VF";
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 32px;
+            text-align: left;
+            color: #000000D9;
+        }
+    }
+
+    .DomainTitle {
+        button {
+            padding: 0px;
+            margin: 0px;
+        }
+        span:last-child {
+            font-family: Enterprise Sans VF;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 32px;
+            text-align: left;
+            color: #000000D9;
+        }
+    }
+    .SubdomainTitle {
+        button {
+            padding: 0px;
+            margin: 0px;
+        }
+        span:last-child {
+            font-family: Enterprise Sans VF;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 22px;
+            text-align: left;
+            color: #000000D9;
+        }
+    }
+    .DomainDesc {
+        font-family: Graphik UHG;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 22px;
+        text-align: left;
+        color: #000000D9;
+        width: 736px;
+        padding-bottom: 20px;
+
+    }
+    border: 1px solid #E6E6E6;
+    border-radius: 8px !important;
+    width: 1280px;
+    padding-bottom: 20px;
+}
+
+.DomainCardBody {
+    display: flex;
+    padding-bottom: 20px;
+}
+
+.DomainInfo {
+    font-family: "Enterprise Sans VF";
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    text-align: left;
+
+    a {
+        color: #0066F5;
+        font-family: "Enterprise Sans VF";
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 22px;
+        text-align: center;
+    }
+}
+
+.DomainCardGrid {
+    border: none;
+    break-inside: avoid;
+
+    .ant-list {
+        border-left: 2px black solid;
+        margin-left: 5px;
+    }
+    .ant-list-items {
+        padding-left: 10px;
+        font-family: "Enterprise Sans VF" !important;
+    }
+
+    .ant-card-body {
+        padding: 0px;
+        font-family: "Enterprise Sans VF" !important;
+    }
+
+    .ant-list-item {
+        border-bottom: none !important;
+        padding: 3px;
+    }
+
+    .ant-list-item-meta {
+        width: 200px;
+        min-width: 200px !important;
+    }
+    
+    .ant-list-item-meta-description {
+        text-align: left;
+        span {
+            color: rgba(0, 0, 0, 0.85) !important;
+            font-family: "Enterprise Sans VF" !important;
+            font-size: 14px  !important;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        a {
+            color: #0066F5;
+            font-family: "Enterprise Sans VF" !important;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 22px;
+            text-align: center;
+        }
+    }
+
+    .DomainFolder {
+      font-size: 14px;
+      padding-right: 5px;
+      vertical-align: middle;
+    }
+
+    .DomainTitle {
+        padding-bottom: 10px; 
+        padding-top: 10px;
+        button {
+            padding: 0px;
+            margin: 0px;
+        }
+        span:last-child {
+            font-family: "Enterprise Sans VF" !important;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 20px;
+            text-align: left;
+            color: #000000 !important;
+        }
+    }
+}

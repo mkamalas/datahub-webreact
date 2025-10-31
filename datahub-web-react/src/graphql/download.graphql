@@ -1,0 +1,11 @@
+query downloadAttachment ($input: String!) {
+  downloadAttachment(id: $input) {
+    data
+  }
+}
+
+query downloadUIEnrichmentAttachment ($input: String!) {
+  downloadAttachment : downloadUIEnrichmentAttachment(id: $input) {
+    data
+  }
+}

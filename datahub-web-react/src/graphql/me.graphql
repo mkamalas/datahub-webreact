@@ -1,0 +1,116 @@
+query getMe {
+    me {
+        corpUser {
+            urn
+            username
+            info {
+                active
+                displayName
+                title
+                firstName
+                lastName
+                fullName
+                email
+                departmentId
+                departmentName
+                countryCode
+                customProperties {
+                    key
+                    value
+                }
+            }
+            properties {
+                active
+                displayName
+                title
+                email
+                firstName
+                lastName
+                fullName
+                customProperties {
+                    key
+                    value
+                }
+            }
+            editableProperties {
+                displayName
+                title
+                pictureLink
+                teams
+                skills
+                persona {
+                    urn
+                }
+                platforms {
+                    urn
+                }
+            }
+            settings {
+                appearance {
+                    showSimplifiedHomepage
+                    showThemeV2
+                }
+                views {
+                    defaultView {
+                        urn
+                    }
+                }
+            }
+        }
+        platformPrivileges {
+            viewAnalytics
+            managePolicies
+            manageIdentities
+            generatePersonalAccessTokens
+            manageIngestion
+            manageSecrets
+            manageTokens
+            manageDomains
+            viewTests
+            manageTests
+            manageGlossaries
+            manageUserCredentials
+            manageTags
+            viewManageTags
+            createDomains
+            createTags
+            manageGlobalViews
+            viewSubscriptions
+            registerDataProducts
+            dataProductApprovalEnabled
+            enableRemoveDataAccessGroupMembers
+            enableViewerAdditionToDataAccessGroup
+            enableCancelSubscription
+            enableRevokeSubscription
+            enableAdminRemovalFromDataAccessGroup
+            enableAdminAdditionToDataAccessGroup
+            enableBusinessMetadataEnrichmentFromUI
+            enableLineageEnrichmentFromUI
+            enableJoinEnrichmentFromUI
+            enableStructuredPropertyFromUI
+            enableTestingPackage
+            manageOwnershipTypes
+            viewMLEnrichments
+            canAccessSupport
+            viewLCRAReport
+            enableDataProfile
+            canAccessFeedback
+            enableProductVersioning
+            enableBundledSubcription
+            enableCartForSubscription
+            enableAIsearchWithLanggraph
+            manageGlobalAnnouncements
+            enableChatHCP
+            createBusinessAttributes
+            manageBusinessAttributes
+            manageStructuredProperties
+            viewStructuredPropertiesPage
+            enableQueriesPerUserTable
+            enableFailedMetadataTests
+        }
+    }
+}
+
+mutation updateUserSetting($input: UpdateUserSettingInput!) {
+    updateUserSetting(input: $input)
+}

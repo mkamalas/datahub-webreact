@@ -1,0 +1,10 @@
+query getDataCart($urn: String!) {
+    dataCart(urn: $urn) {
+        ...dataCartFields
+        exists
+    }
+}
+
+mutation modifyDataCart($urn: String!, $input: DataCartInput!) {
+    modifyDataCart(urn: $urn, input: $input)
+}

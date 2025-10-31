@@ -1,0 +1,18 @@
+query getSubscriptionsScrollForDataProduct($uniqueId: String!, $input: ScrollAcrossEntitiesInput!) {
+    getSubscriptionsScrollForDataProduct(uniqueId: $uniqueId, input: $input) {
+        count
+        total
+        nextScrollId
+        searchResults {
+            entity {
+                urn
+                ...dfSubscriptionFieldsOptimized
+                bundle: relationships(
+                    input: { types: ["parentOf"], direction: INCOMING, start: 0, count: 1 }
+                    ) { 
+                        ...fullRelationshipResults 
+                }
+            }
+        }
+    }
+}

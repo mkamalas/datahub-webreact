@@ -1,0 +1,96 @@
+@import "../../../../../node_modules/antd/dist/antd.less";
+@import "../../../../DataForge.less";
+
+
+.history-wrapper{
+    width: 1440px;
+    height: fit-content;
+    min-height: calc(100vh - (400px));
+    background: #FFFFFF;
+    border:1px solid #ADC0D7;
+
+    .inner-wrapper{
+        padding: inherit;
+        padding: 32px;
+        background: #FFFFFF;
+
+        .button-boxes{
+            float: left;
+            width: 50px;
+            height: 48px;
+            display: grid;
+            background-color: #EAEFF5;
+            border: 2px solid #31629B;
+            align-items:center;
+            justify-content:center;
+            border-radius:3px;
+        }
+        .button-text{
+            float:left;
+            padding: 12px 10px;
+            font-size:14px;
+            color:#000000;
+        }
+
+        .dptable-history{
+            border: 1px solid #ADC0D7;
+            font-size: 14px;
+            thead  {
+                th:first-child{
+                    padding-top: 16px;
+                    padding-left: 10px;
+                    padding-right: 2px;
+
+                    width: 190px; 
+                }
+                th:nth-child(2) {
+                    width: 104px;
+                }
+                th:nth-child(3){
+                    width: 260px;
+                }
+                th:nth-child(4){
+                    width: 303px;
+                }
+                th:nth-child(5){
+                    width: 470px;
+                }
+    
+            }
+            tbody {
+                td {
+                     color:#1B2F41;
+                }
+
+                td:first-child{
+                    width: 190px; 
+        
+                }
+                td:nth-child(2) {
+                    width: 104px;
+                }
+                td:nth-child(3){
+                    width: 260px;
+                }
+                td:nth-child(4){
+                    width: 303px;
+                }
+                td:nth-child(5) {
+                    width: 455px;
+                }
+            }
+    
+        }
+
+    
+    }
+}
+
+.ant-tag a:first-child:last-child {
+    max-width: 260px;
+    display: block;
+    overflow-wrap: break-word;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

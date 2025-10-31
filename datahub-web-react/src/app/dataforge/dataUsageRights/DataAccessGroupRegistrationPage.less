@@ -1,0 +1,9 @@
+// pointer-events and custom cursor are not possible in a single class
+// so this wrapper class is required. ref: https://stackoverflow.com/a/46665946
+a.disabled {
+    pointer-events: none;
+}
+
+.disabled-cursor {
+    cursor: not-allowed;
+}

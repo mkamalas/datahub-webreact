@@ -1,0 +1,31 @@
+query getApprovalProperties($urn: String!, $taskGroupUrn: String) {
+     getApprovalProperties(urn: $urn, taskGroupUrn: $taskGroupUrn) {
+        entityUrn
+        taskGroupUrn
+        name
+        ApprovalStatus
+        changeRequestEvent
+        noChangeRequest
+        PendingDays
+        pendingRequests
+        UniqueId
+        approvalType
+        entityVersion
+        SubmissionDate
+        ApprovalDenialDate
+        ApproverRole
+        entityStatus
+        subscriptionProperties{
+            dataAccessGroupName
+            askID {
+                urn
+                type
+                name
+                properties {
+                    name
+                    description
+                }
+            }
+        }
+    }
+}

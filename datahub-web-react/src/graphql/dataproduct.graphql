@@ -1,0 +1,233 @@
+query getDataProduct($urn: String!) {
+    dataProduct(urn: $urn) {
+        ...dataProductFields
+        certificationScore {
+            ...certificationScoreFields
+        }
+        approvalProperties {
+            ApprovalStatus
+            UniqueId
+            approvalType
+            entityVersion
+            ApproverRole
+            changeRequestEvent
+            PendingDays
+            SubmissionDate
+            pendingRequests
+        }
+        taskGroups: relationships(
+            input: { types: ["approvalTaskGroup"], direction: OUTGOING, start: 0, count: 1000 }
+        ) {
+            ...fullRelationshipResults
+        }
+        dataAssets: relationships(
+            input: { types: ["Registers"], direction: INCOMING, start: 0, count: 1000 }
+        ) {
+            ...fullRelationshipResults
+        }
+        proposedDataAssets: relationships(
+            input: { types: ["AssociationProposedFor"], direction: INCOMING, start: 0, count: 1000 }
+        ) {
+            ...fullRelationshipResults
+        }
+        privileges {
+            canEditOwner
+            canEditTags
+            canEditFieldTags
+            canEditTerms
+            canEditFieldTerms
+            canEditDomains
+            canDeleteEntity
+            canSendMassEmail
+            canEditLinks
+        }
+        incoming: relationships(
+            input: { types: ["Subscribes"], direction: INCOMING, start: 0, count: 1 }
+        ) {
+            ...fullRelationshipResults
+        }
+        outgoing: relationships(
+            input: { types: ["Subscribes"], direction: OUTGOING, start: 0, count: 1 }
+        ) {
+            ...fullRelationshipResults
+        }
+        urn
+        name
+        exists
+    }
+}
+
+query listDataProductDatasets($input: SearchAcrossEntitiesInput!, $urn: String!){
+  listDataProductDatasets(urn: $urn, input: $input){
+    start
+    count
+    total
+    searchResults{
+      entity {
+        urn
+        type
+      }
+    }
+  }
+}
+
+query listDataProductDatasetsForDcap($input: SearchAcrossEntitiesInput!, $urn: String!){
+  listDataProductDatasets(urn: $urn, input: $input){
+    start
+    count
+    total
+    searchResults{
+      entity {
+        urn
+        type
+        ... on Dataset {
+            glossaryTerms {
+                terms {
+                    term {
+                        urn
+                    }
+                }
+            
+            }
+            editableSchemaMetadata {
+                editableSchemaFieldInfo {
+                    fieldPath
+                    glossaryTerms {
+                        terms {
+                            term {
+                                urn
+                            }
+                        }
+                    }
+                }
+            }
+        }
+      }
+    }
+  }
+}
+
+query listDatasetsByDataProduct($input: SearchAcrossEntitiesInput!, $urn: String!){
+  listDataProductDatasets(urn: $urn, input: $input){
+    start
+    count
+    total
+    searchResults{
+      entity {
+        urn
+        type
+        ... on Dataset {
+            ...nonSiblingsDatasetSearchFields
+            # ...datasetStatsFields commenting for perf reasons
+        }
+      }
+    }
+    facets {
+        ...facetFields
+    }
+  }
+}
+
+query listContainersByDataProduct($urn: String!, $excludeParentContainers: Boolean, $input: SearchAcrossEntitiesInput!) {
+    listContainersByDataProduct(urn: $urn, excludeParentContainers: $excludeParentContainers, input: $input) {
+        start
+        count
+        total
+        searchResults{
+            entity {
+                urn
+                type
+                ... on Container {
+                    dataPlatformInstance {
+                        ...dataPlatformInstanceFields
+                    }
+                    properties {
+                        name
+                        customProperties {
+                            key
+                            value
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+query getEntityApprovals($searchText: String, $start: Int, $count: Int, $entityType: String, $sort: SearchSortInput, $pendingFilter: Boolean) {
+    getEntityApprovals(searchText: $searchText, start: $start, count: $count, entityType: $entityType, sort: $sort, pendingFilter: $pendingFilter) {
+      start
+      count
+      total
+      approvalProperties{
+        entityUrn
+        taskGroupUrn
+        UniqueId
+        approvalType
+        entityVersion
+        name
+        ApprovalStatus
+        changeRequestEvent
+        noChangeRequest
+        PendingDays
+        SubmissionDate
+        ApprovalDenialDate
+        ApproverRole
+        entityStatus
+        subscriptionProperties{
+            dataAccessGroupName
+            askID {
+                urn
+                type
+                name
+                properties {
+                    name
+                    description
+                }
+            }
+        }
+    }
+}
+}
+
+query getAllChildUsersAndGroups($input: GetAllChildUsersAndGroupsInput) {
+    getAllChildUsersAndGroups(input: $input) {
+        userUrn {
+            ...CorpUserFields
+        }
+        delegate
+        childDetails {
+            taskGroupUrn
+            relatedUrn
+            subject
+            relatedUrnDisplayName
+        }
+    }
+}
+
+query getTaskGroupParentEntity($input: SearchAcrossEntitiesInput!) {
+    search(input: $input){
+        searchResults{
+            entity{
+                urn
+                ... on TaskGroup {
+                    info{
+                        parentEntity{
+                            urn
+                            type
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+mutation createHCPDataProduct($urn: String!, $input: DataProductUpdateInput!) {
+    createHCPDataProduct(urn: $urn, input: $input) 
+}
+
+mutation updateHCPDataProduct($urn: String!, $input: DataProductUpdateInput!) {
+    updateHCPDataProduct(urn: $urn, input: $input) 
+}

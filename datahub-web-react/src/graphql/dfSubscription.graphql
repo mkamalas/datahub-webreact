@@ -1,0 +1,212 @@
+query getDFSubscription($urn: String!, $taskGroupUrn: String) {
+    dfSubscription(urn: $urn, taskGroupUrn: $taskGroupUrn) {
+        ...dfSubscriptionFields
+        dfSubscriptionMVP {
+            dataProductModality {
+                dataProduct {
+                    dataAssets: relationships(
+                        input: { types: ["Registers"], direction: INCOMING, start: 0, count: 1000 }
+                    ) {
+                        ...fullRelationshipResults
+                    }
+                    proposedDataAssets: relationships(
+                        input: { types: ["AssociationProposedFor"], direction: INCOMING, start: 0, count: 1000 }
+                    ) {
+                        ...fullRelationshipResults
+                    }
+                }
+            }
+        }
+        approvalProperties {
+            ApprovalStatus
+            UniqueId
+            ApproverRole
+            changeRequestEvent
+            PendingDays
+            SubmissionDate
+            pendingRequests
+            approvalType
+        }
+        taskGroups: relationships(
+            input: { types: ["approvalTaskGroup"], direction: OUTGOING, start: 0, count: 1000 }
+        ) {
+            ...fullRelationshipResults
+        }
+        bundle: relationships(
+            input: { types: ["parentOf"], direction: INCOMING, start: 0, count: 1 }
+        ) { 
+            ...fullRelationshipResults 
+        }
+        editableProperties {
+            description
+        }
+        exists
+    }
+}
+
+query getExpiringSubscriptions(
+    $startTimestamp: Long
+    $endTimestamp: Long
+    $start: Int
+    $count: Int
+    $skipExpiringFilter: Boolean
+    $skipStatusFilter: Boolean
+    $input: GetExpiringSubscriptionsInput
+    
+) {
+    getExpiringSubscriptions(
+        startTimestamp: $startTimestamp
+        endTimestamp: $endTimestamp
+        start: $start
+        count: $count
+        skipExpiringFilter: $skipExpiringFilter
+        skipStatusFilter: $skipStatusFilter
+        input: $input
+    ) {
+        start
+        count
+        total
+        expiringSubProperties {
+            ... on DFSubscription {
+                urn
+                type
+                name
+                subscriptionId
+                info {
+                    description
+                    project
+                    externalUrl
+                    uniqueId
+                    customProperties {
+                        key
+                        value
+                    }
+                }
+                dfSubscriptionMVP {
+                    ...nonRecursiveDfSubscriptionMVPFields
+                }
+
+                dfSubscriptionGovernsDUR {
+                    ...dfSubscriptionGovernsDURFields
+                }
+                hcdpIdentity {
+                    ...hcdpIdentityFields
+                }
+                dfSubscriptionProvisioningStatus {
+                    prmId
+                    status
+                    customProperties {
+                       key
+                       value
+                    }
+                }
+                dfSubscriptionUpgrades {
+                   ...dfSubscriptionUpgradesFields
+                }
+                dfSubscriptionExtensions {
+                    ...dfSubscriptionExtensionsFields
+                }
+                approvals {
+                    taskGroups {
+                        ...taskGroupFields
+                    }
+                }
+                globalTags {
+                    ...globalTagsFields
+                }
+                editableProperties {
+                    description
+                }
+                approvalProperties{
+                    ApprovalStatus
+                    ApproverRole
+                    changeRequestEvent
+                }
+                taskGroups: relationships(
+                    input: { types: ["approvalTaskGroup"], direction: OUTGOING, start: 0, count: 1000 }
+                ) {
+                    relationships {
+                        entity {
+                            ... on TaskGroup {
+                                ...nonRecursiveTaskGroupFields
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+query getExpiringSubscriptionBundles(
+    $startTimestamp: Long
+    $endTimestamp: Long
+    $start: Int
+    $count: Int
+    $skipExpiringFilter: Boolean
+    $prevBundleUrns: [String!]
+    $input: GetExpiringSubscriptionBundlesInput
+    
+) {
+    getExpiringSubscriptionBundles(
+        startTimestamp: $startTimestamp
+        endTimestamp: $endTimestamp
+        start: $start
+        count: $count
+        skipExpiringFilter: $skipExpiringFilter
+        prevBundleUrns: $prevBundleUrns
+        input: $input
+    ) {
+        start
+        count
+        hasNext
+        nextStart
+        expiringSubscriptionBundles {
+            ... on DFSubscriptionBundle {
+                ...dfSubscriptionBundleFieldsOptimized
+                approvalProperties {
+                    ApprovalStatus
+                    UniqueId
+                    ApproverRole
+                    changeRequestEvent
+                    PendingDays
+                    SubmissionDate
+                    pendingRequests
+                    approvalType
+                }
+                taskGroups: relationships(
+                                input: { types: ["ChildOfEntity"], direction: INCOMING, start: 0, count: 1000 }
+                    ) {
+                        relationships {
+                            entity {
+                                ... on TaskGroup {
+                                    ...nonRecursiveTaskGroupFields
+                                }
+                            }
+                        }
+                    }
+            }
+        }
+    }
+}
+
+mutation updateDfSubscriptionBundle($urn: String!, $dfSubscriptionUpdateInputs: [DFSubscriptionUpdateInput!]!) {
+    updateDfSubscriptionBundle(urn: $urn, dfSubscriptionUpdateInputs: $dfSubscriptionUpdateInputs){
+        dfSubscriptionBundle {
+            ...dfSubscriptionBundleFields
+        }
+        attachmentError
+    } 
+}
+
+mutation renewDFSubscriptionBundle($urn: String!, $endDate: Long!, $subscriptionRenewalUrns: [String!]!) {
+    renewDFSubscriptionBundle(urn: $urn, endDate: $endDate, subscriptionRenewalUrns: $subscriptionRenewalUrns)
+}
+
+mutation refreshDerivedProperties($urn: String!, $entityType: String!) {
+    refreshDerivedProperties(urn: $urn, entityType: $entityType)
+}
+
+mutation patchSubscriptionDatasets($urn: String!, $input: DfSubscriptionDatasetsPatchInput!) {
+    patchSubscriptionDatasets(urn: $urn, input: $input)
+}

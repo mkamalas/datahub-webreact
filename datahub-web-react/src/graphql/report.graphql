@@ -1,0 +1,271 @@
+query getLCRAReport($input: GetLCRAReportInput!) {
+    getLCRAReport(input: $input) {
+        type
+        count
+        nextScrollId
+        total
+        reportResults {
+            # D_P
+            name
+            nameHyperlink
+            briefDescription
+            urn
+            status
+            statusHyperlink
+            submissionTimestamp
+            pendingDays
+            platform {
+                properties {
+                    displayName
+                }
+            }
+            platformInstance {
+                instanceId
+            }
+            domains {
+                properties {
+                    name
+                }
+            }
+            owner {
+                owners {
+                    owner {
+                        ... on CorpUser {
+                            properties {
+                                displayName
+                            }
+                        }
+                    }
+                }
+            }
+            access
+            lineOfBusiness {
+                properties {
+                    name
+                }
+            }
+            applicationId {
+                properties {
+                    name
+                }
+            }
+            population {
+                properties {
+                    name
+                }
+            }
+            restrictions {
+                properties {
+                    name
+                }
+            }
+            classifications {
+                properties {
+                    name
+                }
+            }
+            glossaryTerms {
+                properties {
+                    name
+                }
+            }
+            tags {
+                tags {
+                    tag {
+                        properties {
+                            name
+                        }
+                    }
+                }
+            }
+            totalInfoRequests
+            totalActiveSubscriptions
+            decisionTimestamp
+            governanceApprovers
+            denialTimestamp
+            deniedBy {
+                properties {
+                    displayName
+                }
+            }
+            denialApproverGroup
+            denialReason
+            productVersion
+            latestVersion
+
+            # DF_S
+            subscribedTo {
+                urn
+                name
+                glossaryTerms {
+                    terms {
+                        term {
+                            urn
+                            properties {
+                                name
+                            }
+                            parentNodes {
+                                ...parentNodesFields
+                            }
+                        }
+                    }
+                }
+                domains {
+                    domain {
+                        properties {
+                            name
+                        }
+                    }
+                }
+                properties {
+                    productVersion
+                }
+            }
+            subscribedToHyperlink
+            startTimestamp
+            endTimestamp
+            developmentLifecycle
+            businessServing
+            businessSponsor {
+                urn
+                username
+                properties {
+                    displayName
+                }
+            }
+            businessReason
+            dataConsumptionEnvironment
+            dataLinkedOrAggregated
+            dataLinkedOrAggregatedInfo
+            dataAccessedBy
+            dataAccessedByText
+            relatedDUR
+            hasSecureShareProfile
+            targetApplicationCompliance
+            hasExternalParty
+            intendedUse
+            dataActivity
+            globalLegalReviewNumber
+            offshoreResourcesUsed
+            resourceGroup
+            dataAccessGroupHyperlink
+            dataAccessGroup
+            resourceGroupId
+            askID {
+                urn
+            }
+            attachmentIncluded
+            changeRequests
+            totalChangeRequests
+            errors
+        }
+    }
+}
+
+query getLCRAReportAccessGroupUsers($input: ScrollAcrossEntitiesInput!) {
+    scrollAcrossEntities(input: $input) {
+        count
+        nextScrollId
+        total
+        searchResults {
+            entity {
+                ... on HcdpIdentity {
+                    urn
+                    dataAccessGroupId
+                    info {
+                        aideID
+                        resourceGroupAlias
+                        dataAccessGroupName
+                        resourceGroupId
+                        aideIdTerm {
+                            urn
+                        }
+                    }
+                    userProvisioningStatuses {
+                        status
+                    }
+                    partnerStatuses {
+                        status
+                    }
+                    linkedResources{
+                        platformInstance {
+                            platform {
+                                name
+                            }
+                            instanceId
+                        }
+                        resources {
+                            linkedResourceName
+                            created {
+                                actor
+                                time
+                            }
+                            lastModified {
+                                actor
+                                time
+                            }
+                        }
+                    }
+                    members {
+                        lastModified {
+                            time
+                            actor
+                        }
+                        status
+                        role
+                        user {
+                            username
+                            urn
+                            properties {
+                                displayName
+                                departmentName
+                                countryCode
+                                customProperties {
+                                    key
+                                    value
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+query getLCRAReportLinkedResource($input: ScrollAcrossEntitiesInput!) {
+    scrollAcrossEntities(input: $input) {
+        count
+        nextScrollId
+        total
+        searchResults {
+            entity {
+                ... on HcdpIdentity {
+                    urn
+                    info {
+                        dataAccessGroupName
+                    }
+                    linkedResources{
+                        platformInstance {
+                            platform {
+                                name
+                            }
+                            instanceId
+                        }
+                        resources {
+                            linkedResourceName
+                            created {
+                                actor
+                                time
+                            }
+                            lastModified {
+                                actor
+                                time
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

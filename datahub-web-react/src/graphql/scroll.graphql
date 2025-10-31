@@ -1,0 +1,792 @@
+fragment downloadSearchResults on Entity {
+    urn
+    type
+    ... on Dataset {
+        name
+        origin
+        uri
+        structuredProperties {
+            properties {
+                ...structuredPropertiesFields
+            }
+        }
+        platform {
+            ...platformFields
+        }
+        dataPlatformInstance {
+            ...dataPlatformInstanceFields
+        }
+        editableProperties {
+            description
+            name
+        }
+        unifiedDatasetProperties {
+            description
+            name
+        }
+        platformNativeType
+        properties {
+            name
+            description
+            qualifiedName
+            customProperties {
+                key
+                value
+            }
+            externalUrl
+        }
+        ownership {
+            ...ownershipFields
+        }
+        globalTags {
+            ...globalTagsFields
+        }
+        glossaryTerms {
+            ...glossaryTermsOptimized
+        }
+        subTypes {
+            typeNames
+        }
+        domain {
+            ...entityDomain
+        }
+        deprecation {
+            ...deprecationFields
+        }
+        container {
+            urn
+            properties {
+                name
+            }
+        }
+    }
+    ... on CorpUser {
+        username
+        properties {
+            active
+            displayName
+            title
+            firstName
+            lastName
+            fullName
+            email
+        }
+        info {
+            active
+            displayName
+            title
+            firstName
+            lastName
+            fullName
+            email
+        }
+        editableProperties {
+            displayName
+            title
+            pictureLink
+        }
+    }
+    ... on CorpGroup {
+        name
+        info {
+            displayName
+            description
+        }
+    }
+    ... on Dashboard {
+        dashboardId
+        properties {
+            name
+            description
+            externalUrl
+            access
+            lastModified {
+                time
+            }
+        }
+        ownership {
+            ...ownershipFields
+        }
+        globalTags {
+            ...globalTagsFields
+        }
+        glossaryTerms {
+            ...glossaryTerms
+        }
+        editableProperties {
+            description
+        }
+        platform {
+            ...platformFields
+        }
+        dataPlatformInstance {
+            ...dataPlatformInstanceFields
+        }
+        domain {
+            ...entityDomain
+        }
+        deprecation {
+            ...deprecationFields
+        }
+        subTypes {
+            typeNames
+        }
+    }
+    ... on Chart {
+        chartId
+        properties {
+            name
+            description
+            externalUrl
+            type
+            access
+            lastModified {
+                time
+            }
+            created {
+                time
+            }
+        }
+        ownership {
+            ...ownershipFields
+        }
+        globalTags {
+            ...globalTagsFields
+        }
+        glossaryTerms {
+            ...glossaryTerms
+        }
+        editableProperties {
+            description
+        }
+        platform {
+            ...platformFields
+        }
+        dataPlatformInstance {
+            ...dataPlatformInstanceFields
+        }
+        domain {
+            ...entityDomain
+        }
+        deprecation {
+            ...deprecationFields
+        }
+        subTypes {
+            typeNames
+        }
+    }
+    ... on DataFlow {
+        flowId
+        cluster
+        properties {
+            name
+            description
+            project
+            externalUrl
+        }
+        ownership {
+            ...ownershipFields
+        }
+        globalTags {
+            ...globalTagsFields
+        }
+        glossaryTerms {
+            ...glossaryTerms
+        }
+        editableProperties {
+            description
+        }
+        platform {
+            ...platformFields
+        }
+        dataPlatformInstance {
+            ...dataPlatformInstanceFields
+        }
+        domain {
+            ...entityDomain
+        }
+        deprecation {
+            ...deprecationFields
+        }
+    }
+    ... on DataJob {
+        dataFlow {
+            ...nonRecursiveDataFlowFields
+        }
+        jobId
+        ownership {
+            ...ownershipFields
+        }
+        properties {
+            name
+            description
+            externalUrl
+        }
+        globalTags {
+            ...globalTagsFields
+        }
+        glossaryTerms {
+            ...glossaryTerms
+        }
+        editableProperties {
+            description
+        }
+        domain {
+            ...entityDomain
+        }
+        deprecation {
+            ...deprecationFields
+        }
+        dataPlatformInstance {
+            ...dataPlatformInstanceFields
+        }
+        subTypes {
+            typeNames
+        }
+    }
+    ... on GlossaryTerm {
+        name
+        hierarchicalName
+        properties {
+            name
+            description
+            termSource
+            sourceRef
+            sourceUrl
+            rawSchema
+            customProperties {
+                key
+                value
+            }
+        }
+        deprecation {
+            ...deprecationFields
+        }
+        parentNodes {
+            ...parentNodesFields
+        }
+        domain {
+            ...entityDomain
+        }
+        ownership {
+            ...ownershipFields
+        }
+    }
+    ... on GlossaryNode {
+        ...glossaryNode
+        parentNodes {
+            ...parentNodesFields
+        }
+    }
+    ... on Domain {
+        properties {
+            name
+            description
+        }
+        ownership {
+            ...ownershipFields
+        }
+    }
+    ... on Container {
+        properties {
+            name
+            description
+            externalUrl
+        }
+        platform {
+            ...platformFields
+        }
+        dataPlatformInstance {
+            ...dataPlatformInstanceFields
+        }
+        editableProperties {
+            description
+        }
+        ownership {
+            ...ownershipFields
+        }
+        tags {
+            ...globalTagsFields
+        }
+        glossaryTerms {
+            ...glossaryTerms
+        }
+        subTypes {
+            typeNames
+        }
+        deprecation {
+            ...deprecationFields
+        }
+    }
+    ... on MLFeatureTable {
+        name
+        description
+        featureTableProperties {
+            description
+            mlFeatures {
+                urn
+            }
+            mlPrimaryKeys {
+                urn
+            }
+        }
+        ownership {
+            ...ownershipFields
+        }
+        platform {
+            ...platformFields
+        }
+        deprecation {
+            ...deprecationFields
+        }
+        dataPlatformInstance {
+            ...dataPlatformInstanceFields
+        }
+    }
+    ... on MLFeature {
+        ...nonRecursiveMLFeature
+    }
+    ... on MLPrimaryKey {
+        ...nonRecursiveMLPrimaryKey
+    }
+    ... on MLModel {
+        name
+        description
+        origin
+        ownership {
+            ...ownershipFields
+        }
+        platform {
+            ...platformFields
+        }
+        deprecation {
+            ...deprecationFields
+        }
+        dataPlatformInstance {
+            ...dataPlatformInstanceFields
+        }
+    }
+    ... on MLModelGroup {
+        name
+        origin
+        description
+        ownership {
+            ...ownershipFields
+        }
+        platform {
+            ...platformFields
+        }
+        deprecation {
+            ...deprecationFields
+        }
+        dataPlatformInstance {
+            ...dataPlatformInstanceFields
+        }
+    }
+    ... on Tag {
+        name
+        properties {
+            name
+        }
+        description
+        ownership {
+            ...ownershipFields
+        }
+    }
+    ... on DataPlatform {
+        ...nonConflictingPlatformFields
+    }
+    ... on DataAsset {
+        urn
+        type
+        properties {
+            ...dataAssetPropertiesFields
+        }
+        dataProducts {
+            numDataProducts
+        }
+        ownership {
+            ...ownershipFields
+        }
+        globalTags {
+            ...globalTagsFields
+        }
+        glossaryTerms {
+            ...glossaryTerms
+        }
+        domains {
+            ...entityDomainOptimized
+        }
+    }
+    ... on DataProduct {
+        urn
+        type
+        name
+        relationships(input: { types: ["Registers"], direction: INCOMING, count: 1 }) {
+            total
+        }
+        properties {
+            ...dataProductPropertiesFields
+        }
+        derivedProperties {
+            ...dataProductDerivedPropertiesFields
+        }
+        ownership {
+            ...ownershipFields
+        }
+        globalTags {
+            ...globalTagsFields
+        }
+        glossaryTerms {
+            ...glossaryTerms
+        }
+        domains {
+            ...entityDomainOptimized
+        }
+    }
+    ... on DFSubscription {
+        urn
+        type
+        name
+        dfSubscriptionMVP {
+            status
+        }
+    }
+}
+
+fragment glossaryTermOptimized on GlossaryTerm {
+    urn
+    name
+    type
+    hierarchicalName
+    properties {
+        name
+        description
+        definition
+        termSource
+        customProperties {
+            key
+            value
+        }
+    }
+}
+
+fragment glossaryTermsOptimized on GlossaryTerms {
+    terms {
+        term {
+            ...glossaryTermOptimized
+        }
+    }
+}
+
+fragment schemaFieldFieldsOptimized on SchemaField {
+    fieldPath
+    label
+    jsonPath
+    nullable
+    description
+    type
+    nativeDataType
+    recursive
+    isPartOfKey
+    schemaFieldEntity {
+        urn
+        type
+        structuredProperties {
+            properties {
+                ...structuredPropertiesFields
+            }
+        }
+        businessAttributes {
+            businessAttribute {
+                ...businessAttribute
+            }
+        }
+    }
+    globalTags {
+        ...globalTagsFields
+    }
+    glossaryTerms {
+        ...glossaryTermsOptimized
+    }
+}
+
+fragment schemaMetadataFieldsOptimized on SchemaMetadata {
+    aspectVersion
+    createdAt
+    datasetUrn
+    name
+    platformUrn
+    version
+    cluster
+    hash
+    platformSchema {
+        ... on TableSchema {
+            schema
+        }
+        ... on KeyValueSchema {
+            keySchema
+            valueSchema
+        }
+    }
+    fields {
+        ...schemaFieldFieldsOptimized
+    }
+    primaryKeys
+    foreignKeys {
+        name
+        sourceFields {
+            fieldPath
+        }
+        foreignFields {
+            fieldPath
+        }
+        foreignDataset {
+            urn
+            name
+            type
+            origin
+            uri
+            properties {
+                description
+            }
+            platform {
+                ...platformFields
+            }
+            platformNativeType
+            ownership {
+                ...ownershipFields
+            }
+            globalTags {
+                ...globalTagsFields
+            }
+            glossaryTerms {
+                ...glossaryTermsOptimized
+            }
+        }
+    }
+}
+fragment downloadSearchResultsEnhanced on Entity {
+    ...downloadSearchResults
+    ... on Dataset {
+        name
+        origin
+        uri
+        schemaMetadata(version: 0) {
+            ...schemaMetadataFieldsOptimized
+        }
+        editableSchemaMetadata {
+            editableSchemaFieldInfo {
+                fieldPath
+                description
+                label
+                globalTags {
+                    ...globalTagsFields
+                }
+                glossaryTerms {
+                    ...glossaryTermsOptimized
+                }
+            }
+        }
+        unifiedSchemaMetadata {
+            name
+            fields {
+                fieldPath
+                description
+                label
+                globalTags {
+                    ...globalTagsFields
+                }
+                glossaryTerms {
+                    ...glossaryTermsOptimized
+                }
+                schemaFieldEntity {
+                    urn
+                    type
+                    structuredProperties {
+                        properties {
+                            ...structuredPropertiesFields
+                        }
+                    }
+                    businessAttributes {
+                        businessAttribute {
+                            ...businessAttribute
+                        }
+                    }
+                }
+            }
+        }
+        incoming: relationships(
+            input: { types: ["Subscribes", "Registers"], direction: INCOMING, start: 0, count: 100 }
+        ) {
+            ...fullRelationshipResultsOptimized
+        }
+    }
+}
+
+fragment downloadSearchResultsSkipSubscriptions on Entity {
+    ...downloadSearchResults
+    ... on Dataset {
+        name
+        origin
+        uri
+        schemaMetadata(version: 0) {
+            ...schemaMetadataFieldsOptimized
+        }
+        editableSchemaMetadata {
+            editableSchemaFieldInfo {
+                fieldPath
+                description
+                label
+                globalTags {
+                    ...globalTagsFields
+                }
+                glossaryTerms {
+                    ...glossaryTermsOptimized
+                }
+            }
+        }
+        unifiedSchemaMetadata {
+            name
+            fields {
+                fieldPath
+                description
+                label
+                globalTags {
+                    ...globalTagsFields
+                }
+                glossaryTerms {
+                    ...glossaryTermsOptimized
+                }
+                schemaFieldEntity {
+                    urn
+                    type
+                    structuredProperties {
+                        properties {
+                            ...structuredPropertiesFields
+                        }
+                    }
+                    businessAttributes {
+                        businessAttribute {
+                            ...businessAttribute
+                        }
+                    }
+                }
+            }
+        }
+        incoming: relationships(
+            input: { types: ["Registers"], direction: INCOMING, start: 0, count: 100 }
+        ) {
+            ...fullRelationshipResultsOptimized
+        }
+    }
+}
+
+fragment downloadScrollResult on ScrollResults {
+    nextScrollId
+    count
+    total
+    searchResults {
+        entity {
+            ...downloadSearchResults
+        }
+        matchedFields {
+            name
+            value
+        }
+        insights {
+            text
+            icon
+        }
+    }
+    facets {
+        ...facetFields
+    }
+}
+
+fragment downloadScrollResultEnhanced on ScrollResults {
+    nextScrollId
+    count
+    total
+    searchResults {
+        entity {
+            ...downloadSearchResultsEnhanced
+        }
+        matchedFields {
+            name
+            value
+        }
+        insights {
+            text
+            icon
+        }
+    }
+    facets {
+        ...facetFields
+    }
+}
+
+fragment downloadScrollResultSkipSubscriptions on ScrollResults {
+    nextScrollId
+    count
+    total
+    searchResults {
+        entity {
+            ...downloadSearchResultsSkipSubscriptions
+        }
+        matchedFields {
+            name
+            value
+        }
+        insights {
+            text
+            icon
+        }
+    }
+    facets {
+        ...facetFields
+    }
+}
+query getDownloadScrollResults($input: ScrollAcrossEntitiesInput!) {
+    scrollAcrossEntities(input: $input) {
+        ...downloadScrollResult
+    }
+}
+query getDownloadScrollResultsEnhanced($input: ScrollAcrossEntitiesInput!) {
+    scrollAcrossEntities(input: $input) {
+        ...downloadScrollResultEnhanced
+    }
+}
+query getDownloadScrollResultsSkipSubscriptions($input: ScrollAcrossEntitiesInput!) {
+    scrollAcrossEntities(input: $input) {
+        ...downloadScrollResultSkipSubscriptions
+    }
+}
+fragment downloadScrollAcrossLineageResult on ScrollAcrossLineageResults {
+    nextScrollId
+    count
+    total
+    searchResults {
+        degree
+        entity {
+            ...downloadSearchResults
+        }
+        matchedFields {
+            name
+            value
+        }
+        insights {
+            text
+            icon
+        }
+    }
+    facets {
+        ...facetFields
+    }
+}
+
+query getDownloadScrollAcrossLineageResults($input: ScrollAcrossLineageInput!) {
+    scrollAcrossLineage(input: $input) {
+        ...downloadScrollAcrossLineageResult
+    }
+}

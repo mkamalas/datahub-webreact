@@ -1,0 +1,84 @@
+query getDataAsset($urn: String!) {
+    dataAsset(urn: $urn) {
+        ...dataAssetFields
+        proposedDataProducts {
+            updates {
+                dataProduct {
+                    urn
+                }
+                approvalTaskGroup {
+                    urn
+                }
+                removed
+            }
+        }
+        approvalProperties {
+            ApprovalStatus
+            ApproverRole
+            changeRequestEvent
+            noChangeRequest
+            pendingRequests
+            PendingDays
+            SubmissionDate
+        }
+        taskGroups: relationships(input: { types: ["approvalTaskGroup"], direction: OUTGOING, start: 0, count: 1000 }) {
+            ...fullRelationshipResults
+        }
+        privileges {
+            canEditLinks
+        }
+        exists
+    }
+}
+
+query getDataAssetMyData($input: SearchAcrossEntitiesInput!) {
+    searchAcrossEntities(input: $input) {
+        ...dataAssetSearchResult
+    }
+}
+
+query getDataAssetUrn($input: SearchAcrossEntitiesInput!) {
+    search(input: $input) {
+        searchResults {
+        entity {
+            urn
+        }
+    }
+}
+}
+
+fragment dataAssetSearchResult on SearchResults {
+    start
+    count
+    total
+    searchResults {
+        entity {
+            urn
+            ... on DataAsset {
+                urn
+                properties {
+                    name
+                    dataAssetStatus
+                }
+                dataProducts {
+                    numDataProducts
+                }
+                approvalProperties {
+                    ApprovalDenialDate
+                }
+            }
+        }
+    }
+}
+
+mutation createDataAsset($input: DataAssetInput!) {
+    createDataAsset(input: $input)
+}
+
+mutation updateDataAsset($urn: String!, $input: DataAssetInput!) {
+    updateDataAsset(urn: $urn, input: $input)
+}
+
+mutation deleteDataAsset($urn: String!) {
+    deleteDataAsset(urn: $urn)
+}

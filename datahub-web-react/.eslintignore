@@ -1,0 +1,8 @@
+**/*.graphql
+dist/
+build/
+node_modules/
+.eslintrc.js
+craco.config.js
+setupProxy.js
+**/*.generated.ts

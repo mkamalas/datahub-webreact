@@ -1,0 +1,27 @@
+query getApprovalActivities($input: GetApprovalActivitiesInput) {
+    getApprovalActivities(input: $input) {
+        start
+        count
+        total
+        approvalActivities {
+            eventType
+            AuditStamp {
+                time
+                actor
+            }
+            user {
+                ...CorpUserFields
+            }
+            userRole
+            comment
+            parentEntity {
+                urn
+                ... on DFSubscription {
+                    dfSubscriptionMVP {
+                        ...nonRecursiveDfSubscriptionMVPFields
+                    }
+                }
+            }
+        }
+    }
+}

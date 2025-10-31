@@ -1,0 +1,137 @@
+@import "../../../../node_modules/antd/dist/antd.less";
+@import "../../../DataForge.less";
+
+.termination-modal {
+    height: auto !important;
+    .ant-modal-content-wrapper {
+        height: 575px !important;
+    }
+    .ant-modal-content{
+        box-sizing: border-box;
+        width: 530px;
+        height: inherit;
+        background: #FFFFFF;        
+        border: 1px solid #ADC0D7;
+        box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+    }
+
+    .ant-modal-body {
+        padding-top: 8px;
+        padding-left: 62px;
+        padding-right: 40px;
+        padding-bottom: 0px;
+    }
+
+    .ant-modal-close-x {
+        padding-top: 10px;
+    }
+
+    .anticon svg {
+        display: inline-block;
+        color: inherit, #14273E;
+        font-weight: bold;
+        stroke: inherit, black;
+        stroke-width: 40;
+    }
+
+    .ant-modal-header {
+        padding-top: 32px;
+        padding-bottom: 0px;
+        border-bottom: 0px;
+    }
+
+    .ant-modal-title {
+        width: 320px;
+        height: 32px;
+        font-family: 'Arial';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 32px;
+        color: #1B2F41;
+        flex: none;
+        order: 0;
+        flex-grow: 1;
+    }
+
+    .modal-text {
+        padding-top: 5px;
+        width: 452px;
+        height: fit-content;
+        font-family: 'Arial';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        color: #1B2F41;
+    }
+
+    .reason-label-terminate {
+        padding-bottom: 0px;
+        width: 452px;
+        font-family: 'Arial';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 24px;
+        color: #1B2F41;
+    }
+
+    .reason-input {
+        box-sizing: border-box;
+        padding: 10px 10px;
+        gap: 10px;
+        width: 520px;
+        height: 70px;
+        background: #FFFFFF;
+        border: 1px solid #5A81AF;
+        border-radius: 4px;
+        resize: none;
+    }
+
+    .ant-modal-footer {
+        padding: 40px 30px 20px 20px !important;
+        border-top: 0px;
+    }
+
+    .ant-btn {
+        padding: 5px 20px;
+        gap: 16px;
+        width: auto;
+        height: 35px;
+        border-radius: 24px;
+        font-family: 'Arial';
+        font-style: normal;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 18px;
+        text-align: center;
+        text-transform: capitalize;
+        border: 2px solid #0066F5;
+        color: #0066F5;
+    }
+
+    .ant-btn-primary {
+        padding: 5px 20px;
+        gap: 16px;
+        width: auto;
+        height: 35px;
+        background: #D63D43;
+        border: 2px solid #D63D43;
+        border-radius: 24px;
+        font-family: 'Arial';
+        font-style: normal;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 18px;
+        text-align: center;
+        text-transform: capitalize;
+        color: #FFFFFF;
+    }
+
+    .ant-modal-footer .ant-btn + .ant-btn:not(.ant-dropdown-trigger) {
+        margin-bottom: 0;
+        margin-left: 16px;
+    }
+}

@@ -1,0 +1,1476 @@
+fragment optumPlatformFields on DataPlatform {
+    urn
+    type
+    lastIngested
+    name
+    properties {
+        type
+        displayName
+        datasetNameDelimiter
+        logoUrl
+    }
+    displayName
+    info {
+        type
+        displayName
+        datasetNameDelimiter
+        logoUrl
+    }
+}
+
+fragment glossaryTermSearchOptimized on GlossaryTerm {
+    urn
+    name
+    type
+    hierarchicalName
+    properties {
+        name
+        description
+        definition
+        termSource
+        customProperties {
+            key
+            value
+        }
+    }
+    parentNodes {
+        ...parentNodesFields
+    }
+    globalTags {
+        ...globalTagsFields
+    }
+}
+
+fragment optumDataPlatformInstanceFields on DataPlatformInstance {
+    urn
+    type
+    platform {
+        ...optumPlatformFields
+    }
+    instanceId
+    properties {
+        description
+        prmPartner
+        enableSubscription
+        enableAccessProvisioning
+        enableSubscriptionLevelProvisioning
+        secureBackedDataProducts
+        enableLinkedResources
+        blockNonUserIdProvisioning
+        meshCertificationInScope
+        customProperties {
+            key
+            value
+        }
+    }
+}
+
+fragment attachmentFields on Attachment {
+    id
+    name
+    type
+    size
+    link
+}
+
+fragment nonRecursiveDfSubscriptionMVPFields on DFSubscriptionMVP {
+    createdBy
+    created {
+        time
+        actor
+    }
+    lastModified {
+        time
+        actor
+    }
+    readyForApproval
+    hasNotifiedApprovers
+    timestamp
+    editTimestamp
+    startDate
+    endDate
+    originalStartDate
+    originalEndDate
+    status
+    groupPrefix
+    terminatedBy {
+        urn
+        type
+        username
+    }
+    terminationDate
+    terminationReason
+    refresh {
+        interval
+        day
+        time
+    }
+    errors {
+        kind
+        message
+        level
+        field
+    }
+    dataProductModality {
+        dataProduct {
+            name
+            urn
+            properties {
+                uniqueId
+                productVersion
+                briefDescription
+                latestVersion
+            }
+        }
+        platform {
+            ...optumPlatformFields
+        }
+        platformInstance {
+            ...optumDataPlatformInstanceFields
+        }
+        roles {
+            ...roleFields
+        }
+    }
+}
+
+fragment dfSubscriptionMVPFields on DFSubscriptionMVP {
+    dataProductModality {
+        dataProduct {
+            ...dataProductFields
+        }
+        datasets
+        platform {
+            ...optumPlatformFields
+        }
+        platformInstance {
+            ...optumDataPlatformInstanceFields
+        }
+        roles {
+            ...roleFields
+        }
+    }
+    createdBy
+    created {
+        time
+        actor
+    }
+    lastModified {
+        time
+        actor
+    }
+    readyForApproval
+    hasNotifiedApprovers
+    timestamp
+    editTimestamp
+    startDate
+    endDate
+    originalStartDate
+    originalEndDate
+    status
+    groupPrefix
+    terminatedBy {
+        urn
+        type
+        username
+    }
+    terminationDate
+    terminationReason
+    refresh {
+        interval
+        day
+        time
+    }
+    errors {
+        kind
+        message
+        level
+        field
+    }
+}
+
+fragment dfSubscriptionDatasetProvisionStatusFields on DFSubscriptionDatasetProvisionStatus {
+    datasetUrn
+    identityStatuses {
+        ...dfSubscriptionDatasetIdentityProvisionStatusFields
+    }
+}
+
+fragment dfSubscriptionDatasetIdentityProvisionStatusFields on DFSubscriptionDatasetIdentityProvisionStatus {
+    provisionStatus
+    identityId
+    identityType
+    platformProperties {
+        ...dfPlatformPropertyTuple
+    }
+}
+
+fragment dfPlatformPropertyTuple on PlatformPropertyTuple {
+    key
+    value
+}
+
+fragment dfSubscriptionGovernsDURFields on DFSubscriptionGovernsDUR {
+    dataUsageRights {
+        ...dfDataUsageRightsFields
+    }
+}
+
+fragment dfSubscriptionUpgradesFields on DFSubscriptionUpgrades {
+    upgrades {
+        startDate
+        endDate
+        status
+        statusTimestamp
+        dataProduct {
+            ...dataProductFields
+        }
+        creationTimestamp
+        createdBy {
+            ...CorpUserFields
+        }
+        timestamp
+        upgradeDescription
+        extensionDescription
+        accomplishments
+        risksAssociated
+        attachments {
+            ...attachmentFields
+        }
+        taskGroup {
+            ...taskGroupFields
+        }
+    }
+}
+
+fragment dfSubscriptionExtensionsFields on DFSubscriptionExtensions {
+    extensions {
+        startDate
+        endDate
+        status
+        statusTimestamp
+        creationTimestamp
+        timestamp
+        createdBy {
+            ...CorpUserFields
+        }
+        description
+        accomplishments
+        risksAssociated
+        taskGroup {
+            ...taskGroupFields
+        }
+        attachments {
+            ...attachmentFields
+        }
+    }
+}
+
+fragment dfSubscriptionFields on DFSubscription {
+    urn
+    type
+    name
+    subscriptionId
+    info {
+        description
+        project
+        externalUrl
+        uniqueId
+        customProperties {
+            key
+            value
+        }
+        relatedSubscription {
+            urn
+            type
+            name
+            subscriptionId
+        }
+    }
+    dfSubscriptionMVP {
+        ...dfSubscriptionMVPFields
+    }
+    dfSubscriptionGovernsDUR {
+        ...dfSubscriptionGovernsDURFields
+    }
+    dfSubscriptionProvisioningStatus {
+        prmId
+        status
+        customProperties {
+            key
+            value
+        }
+    }
+    dfSubscriptionExtensions {
+        ...dfSubscriptionExtensionsFields
+    }
+    dfSubscriptionUpgrades {
+        ...dfSubscriptionUpgradesFields
+    }
+    hcdpIdentity {
+        ...hcdpIdentityFields
+    }
+    globalTags {
+        ...globalTagsFields
+    }
+    approvals {
+        taskGroups {
+            ...taskGroupFields
+        }
+    }
+    attachments {
+        ...attachmentFields
+    }
+    attachmentError
+}
+
+fragment dfSubscriptionFieldsOptimized on DFSubscription {
+    urn
+    type
+    name
+    subscriptionId
+    info {
+        description
+        project
+        externalUrl
+        uniqueId
+        customProperties {
+            key
+            value
+        }
+        relatedSubscription {
+            urn
+            type
+            name
+            subscriptionId
+        }
+    }
+    dfSubscriptionMVP {
+        ...nonRecursiveDfSubscriptionMVPFields
+    }
+    dfSubscriptionGovernsDUR {
+        ...dfSubscriptionGovernsDURFields
+    }
+    dfSubscriptionProvisioningStatus {
+        prmId
+        status
+        customProperties {
+            key
+            value
+        }
+    }
+    dfSubscriptionExtensions {
+        ...dfSubscriptionExtensionsFields
+    }
+    dfSubscriptionUpgrades {
+        ...dfSubscriptionUpgradesFields
+    }
+    hcdpIdentity {
+        ...hcdpIdentityFields
+    }
+    globalTags {
+        ...globalTagsFields
+    }
+    approvals {
+        taskGroups {
+            ...nonRecursiveTaskGroupFieldsWithoutActivities
+        }
+    }
+    attachments {
+        ...attachmentFields
+    }
+    attachmentError
+}
+
+fragment dfSubscriptionFieldsForBundleOptimized on DFSubscription {
+    urn
+    type
+    name
+    subscriptionId
+    info {
+        description
+        project
+        externalUrl
+        uniqueId
+        customProperties {
+            key
+            value
+        }
+        relatedSubscription {
+            urn
+            type
+            name
+            subscriptionId
+        }
+    }
+    dfSubscriptionMVP {
+        ...nonRecursiveDfSubscriptionMVPFields
+    }
+    dfSubscriptionProvisioningStatus {
+        prmId
+        status
+        customProperties {
+            key
+            value
+        }
+    }
+    dfSubscriptionExtensions {
+        ...dfSubscriptionExtensionsFields
+    }
+    dfSubscriptionUpgrades {
+        ...dfSubscriptionUpgradesFields
+    }
+    approvals {
+        taskGroups {
+            urn
+        }
+    }
+}
+
+fragment dfDataUsageRightsFields on DFDataUsageRights {
+    urn
+    type
+    key {
+        dataUsageRightsId
+    }
+    info {
+        dataUsageRightsName
+        delegate
+        askID {
+            urn
+            type
+            name
+            properties {
+                name
+                description
+            }
+        }
+        relatedDUR
+        dataActivity
+        description
+        originalDescription
+        dataLinkedOrAggregated
+        dataLinkedOrAggregatedInfo
+        dataAccessedBy
+        dataAccessedByText
+        hasSecureShareProfile
+        hasExternalParty
+        dataConsumptionEnvironment
+        targetApplicationCompliance
+        dataModified
+        dataModifiedInfo
+        offshoreResourcesUsed
+        globalLegalReviewNumber
+        status
+    }
+    project {
+        lifeCycle
+        startDate
+        endDate
+        endDateInfo
+    }
+    businessInfo {
+        isDURForBusinessSegment
+        businessSegment
+        businessSponsor {
+            ...CorpUserFields
+        }
+        businessReason
+    }
+    ownership {
+        ...ownershipFields
+    }
+    status {
+        removed
+    }
+    globalTags {
+        ...globalTagsFields
+    }
+}
+
+fragment hcdpIdentityFields on HcdpIdentity {
+    urn
+    info {
+        resourceGroupId
+        resourceGroupAlias
+        dataAccessGroupName
+        resourceGroupId
+        aideID
+        aideIdTerm {
+            ...glossaryTerm
+        }
+    }
+    type
+    dataAccessGroupId
+    approvers {
+        primary {
+            ...CorpUserFields
+        }
+        secondary {
+            ...CorpUserFields
+        }
+    }
+    members {
+        user {
+            ...CorpUserFields
+        }
+        role
+        status
+        statusMessage
+        created {
+            actor
+            time
+        }
+        lastModified {
+            actor
+            time
+        }
+        deleted {
+            actor
+            time
+        }
+    }
+    platformInstanceFabrics {
+        ...dataPlatformInstanceFabricFields
+    }
+    partnerStatuses {
+        prmId
+        status
+        accessProvisioningPartner
+        customProperties {
+            key
+            value
+        }
+    }
+    linkedResources{
+        platformInstance {
+            ...optumDataPlatformInstanceFields
+        }
+        resources {
+            linkedResourceName
+            created {
+                actor
+                time
+            }
+            lastModified {
+                actor
+                time
+            }
+        }
+    }
+    userProvisioningStatuses {
+        user {
+            ...CorpUserFields
+        }
+        prmId
+        status
+        accessProvisioningPartner
+        subscriptionStatuses {
+            subscriptionUrn
+            prmId
+            status
+            statusMessage
+            customProperties {
+                key
+                value
+            }
+            retryCount
+            retryInProgress
+        }
+        customProperties {
+            key
+            value
+        }
+    }
+    status {
+        removed
+    }
+}
+
+fragment hcdpIdentityFieldsMinimal on HcdpIdentity {
+    urn
+    info {
+        resourceGroupId
+        resourceGroupAlias
+        dataAccessGroupName
+        resourceGroupId
+        aideID
+        aideIdTerm {
+            ...glossaryTerm
+        }
+    }
+    type
+    dataAccessGroupId
+    platformInstanceFabrics {
+        ...dataPlatformInstanceFabricFields
+    }
+}
+
+fragment dataProductPropertiesFields on DataProductProperties {
+    productName
+    uniqueId
+    briefDescription
+    description
+    originalDescription
+    ingestionType
+    created {
+        time
+    }
+    lastModified {
+        time
+    }
+    productStatus
+    productAccess
+    isDeidentificationRestrictionAttested
+    isAggregationRestrictionAttested
+    isResearchRestrictionAttested
+    isOffshoreRestrictionAttested
+    isExternalAccessAttested
+    productVersion
+    latestVersion
+    versionSummary
+}
+
+fragment dataProductDerivedPropertiesFields on DataProductDerivedProperties {
+    origin
+    datasetPlatform
+}
+
+fragment dataProductModalityFields on DataProductModalities {
+    modalities {
+        datasets
+        platform {
+            ...optumPlatformFields
+        }
+        platformInstance {
+            ...optumDataPlatformInstanceFields
+        }
+        roles {
+            ...roleFields
+        }
+    }
+}
+
+fragment nonRecursiveDataProductModalityFields on DataProductModalities {
+    modalities {
+        platform {
+            ...optumPlatformFields
+        }
+        platformInstance {
+            ...optumDataPlatformInstanceFields
+        }
+        roles{
+            ...roleFields
+        }
+    }
+}
+
+fragment glossaryTermsSearchOptimized on GlossaryTerms {
+    terms {
+        term {
+            ...glossaryTermSearchOptimized
+        }
+        associatedUrn
+        metadataWriterAudit {
+            writer
+            locked
+        }
+    }
+}
+
+fragment dataProductFields on DataProduct {
+    urn
+    type
+    name
+    properties {
+        ...dataProductPropertiesFields
+    }
+    attestations {
+        ...dataProductAttestationFields
+    }
+    certificationScore {
+        scoreCards {
+            certification {
+                urn
+                name
+            }
+            qualityScore
+        }
+    }
+    derivedProperties {
+        ...dataProductDerivedPropertiesFields
+    }
+    modalities {
+        ...dataProductModalityFields
+    }
+    ownership {
+        ...ownershipFields
+    }
+    globalTags {
+        ...globalTagsFields
+    }
+    glossaryTerms {
+        ...glossaryTermsSearchOptimized
+    }
+    domains {
+        ...entityDomainOptimized
+    }
+    institutionalMemory {
+        ...institutionalMemoryFields
+    }
+    businessIntelligenceReports {
+        ...businessIntelligenceReportFields
+    }
+}
+
+fragment certificationScoreFields on OptumCertificationScore {
+    scoreCards {
+        certification {
+            urn
+            name
+        }
+        qualityScore
+        lastRequestTime {
+            time
+            actor
+        }
+        lastCalculatedTime {
+            time
+            actor
+        }
+        categoryScores {
+            category
+            qualityScore
+        }
+        ruleResults {
+            rule {
+                ...ruleFields
+            }
+            ruleResult
+        }
+    }
+}
+
+
+fragment ruleFields on OptumCertificationRule {
+  urn
+  name
+  category
+  priority
+  parentCertification {
+    urn
+    name
+  }
+  qualityScore
+  ruleCriteria {
+    type
+    criteria
+    customRuleName
+    values
+    aspectName
+    fieldPath
+    ownershipTypes
+  }
+
+  lastUpdated {
+    time
+    actor
+  }
+  description
+}
+
+fragment dataProductAttestationFields on DataProductAttestations {
+    enterpriseDataMovementServices
+    enterpriseDataMovementServicesInfo {
+      ...glossaryTerm
+    }
+
+    dataIngestionTools
+    dataIngestionToolsInfo {
+      ...glossaryTerm
+    }
+    
+    dataTransformationTools
+    dataTransformationToolsInfo {
+      ...glossaryTerm
+    }
+
+    dataOrchestrationTools
+    dataOrchestrationToolsInfo {
+      ...glossaryTerm
+    }
+
+    dataQualityTools
+    dataQualityToolsInfo {
+      ...glossaryTerm
+    }
+
+    dataProtectionTools
+    dataProtectionToolsInfo {
+      ...glossaryTerm
+    }
+
+    telemetryTools
+    telemetryToolsInfo {
+      ...glossaryTerm
+    }
+
+    masterDataRestriction
+    masterDataRestrictionInfo {
+        ...glossaryTerm
+    }
+
+    medallionArchitecture
+
+    icebergFormat
+
+    externalTables
+
+    upstreamDURs
+    upstreamDURsInfo
+
+    subscriptionRequired
+
+    securityScore
+
+    fineGrainedAuth
+}
+
+fragment nonRecursiveDataAssetFields on DataAsset {
+    urn
+    type
+    properties {
+        ...dataAssetPropertiesFields
+    }
+    institutionalMemory {
+        ...institutionalMemoryFields
+    }
+    businessIntelligenceReports {
+        ...businessIntelligenceReportFields
+    }
+    ownership {
+        ...ownershipFields
+    }
+    globalTags {
+        ...globalTagsFields
+    }
+    glossaryTerms {
+        ...glossaryTermsSearchOptimized
+    }
+    domains {
+        ...entityDomainOptimized
+    }
+}
+
+fragment dataAssetFields on DataAsset {
+    urn
+    type
+    properties {
+        ...dataAssetPropertiesFields
+    }
+    dataProducts {
+        dataProducts {
+            urn
+            name
+            properties {
+                productName
+            }
+            modalities {
+                ...nonRecursiveDataProductModalityFields
+            }
+        }
+    }
+    institutionalMemory {
+        ...institutionalMemoryFields
+    }
+    businessIntelligenceReports {
+        ...businessIntelligenceReportFields
+    }
+    ownership {
+        ...ownershipFields
+    }
+    globalTags {
+        ...globalTagsFields
+    }
+    glossaryTerms {
+        ...glossaryTermsSearchOptimized
+    }
+    domains {
+        ...entityDomainOptimized
+    }
+    activity {
+        activities {
+            eventType
+            comment
+            notes
+            userRole
+            AuditStamp{
+                time
+                actor
+            }
+            user {
+                ...CorpUserFields
+            }
+        }
+    }
+}
+
+fragment dataAssetPropertiesFields on DataAssetProperties {
+    name
+    description
+    originalDescription
+    briefDescription
+    dataAssetStatus
+    dataPlatformInstances {
+        ...optumDataPlatformInstanceFields
+    }
+    isDeidentificationRestrictionAttested
+    isAggregationRestrictionAttested
+    isResearchRestrictionAttested
+    isOffshoreRestrictionAttested
+    isExternalAccessAttested
+    created {
+        time
+        actor
+    }
+    lastModified {
+        time
+        actor
+    }
+}
+
+fragment dfSubscriptionBundleFields on DFSubscriptionBundle {
+    urn
+    type
+    exists
+    info {
+        name
+        uniqueId
+        associatedSubscriptions {
+            ...dfSubscriptionFieldsOptimized
+        }
+    }
+    commonProperties {
+        hcdpIdentity {
+        ...hcdpIdentityFields
+        }
+        dataUsageRights {
+        ...dfDataUsageRightsFields
+        }
+  }
+}
+
+fragment dfSubscriptionBundleFieldsOptimized on DFSubscriptionBundle {
+    urn
+    type
+    exists
+    info {
+        name
+        uniqueId
+        associatedSubscriptions {
+            ...dfSubscriptionFieldsForBundleOptimized
+        }
+    }
+    commonProperties {
+        hcdpIdentity {
+        ...hcdpIdentityFieldsMinimal
+        }
+        dataUsageRights {
+        ...dfDataUsageRightsFields
+        }
+  }
+}
+
+fragment CorpUserFields on CorpUser {
+    urn
+    type
+    username
+    info {
+        active
+        displayName
+        title
+        email
+        firstName
+        lastName
+        fullName
+    }
+    properties {
+        active
+        displayName
+        title
+        email
+        firstName
+        lastName
+        fullName
+        countryCode
+        departmentId
+        departmentName
+        customProperties {
+            key
+            value
+        }
+    }
+    editableProperties {
+        displayName
+        title
+        pictureLink
+        email
+    }
+}
+
+fragment roleFields on Role {
+    urn
+    type
+    id
+    secureAppRoleProperties {
+        secureAppProfile
+        category
+        justificationQuestions {
+            questionId
+            dataKey
+            questionPrompt
+            questionType
+            answerSource
+        }
+    }
+    properties {
+        name
+        description
+        type
+    }
+}
+
+fragment dataPlatformInstanceFabricFields on DataPlatformInstanceFabric {
+    platformInstance {
+        ...optumDataPlatformInstanceFields
+    }
+    fabricTypes
+}
+
+fragment childDomains on Domain {
+    children: relationships(input: { types: ["IsPartOf"], direction: INCOMING, start: 0, count: 0 }) {
+        total
+        relationships {
+            entity {
+                ... on Domain {
+                    urn
+                    type
+                    properties {
+                        name
+                        description
+                    }
+                }
+            }
+        }
+    }
+}
+
+fragment resourceGroupFields on ResourceGroup {
+    askId
+    name
+    id
+    application
+    resourceGroupAlias
+    role
+    type
+}
+
+fragment joinPropertiesFields on JoinProperties {
+    name
+    datasetA {
+        ...datasetJoinFields
+    }
+    datasetB {
+        ...datasetJoinFields
+    }
+    joinFieldMappings {
+        ...joinFieldMappingFields
+    }
+    createdTime
+    createdActor {
+        urn
+    }
+}
+
+fragment joinFieldMappingFields on JoinFieldMapping {
+    fieldMapping {
+        afield
+        bfield
+    }
+    details
+}
+
+fragment joinEditablePropertiesFields on JoinEditableProperties {
+    description
+    name
+}
+
+fragment datasetJoinFields on Dataset {
+    urn
+    name
+    properties {
+        name
+        description
+    }
+    editableProperties {
+        name
+        description
+    }
+    schemaMetadata {
+        ...schemaMetadataFields
+    }
+}
+
+fragment taskFields on Task {
+    urn
+    type
+    taskId
+    lastIngested
+    info {
+        subject
+        taskStatus
+        statusTimestamp
+        creationTimestamp
+        priority
+        taskType
+        parentTaskGroup {
+            urn
+            type
+        }
+        rootTaskGroup {
+            urn
+            type
+        }
+        parentEntity {
+            urn
+            type
+        }
+        requestors {
+            user {
+                ...CorpUserFields
+            }
+            requestorRole
+        }
+        viewers {
+            ...CorpUserFields
+        }
+        details
+    }
+    ownership {
+        ...ownershipFields
+    }
+    activity {
+        activities {
+            eventType
+            comment
+            userRole
+            AuditStamp {
+                time
+                actor
+            }
+            user {
+                ...CorpUserFields
+            }
+        }
+    }
+    comments {
+        comments {
+            created {
+                actor
+                time
+            }
+            creatorRole
+            lastModified {
+                actor
+                time
+            }
+            deleted {
+                actor
+                time
+            }
+            commentId
+            commentText
+            createdBy {
+                ...CorpUserFields
+            }
+        }
+    }
+}
+
+fragment nonRecursiveTaskGroupFields on TaskGroup {
+    ...nonRecursiveTaskGroupFieldsWithoutActivities
+    activity {
+        activities {
+            eventType
+            comment
+            userRole
+            AuditStamp {
+                time
+                actor
+            }
+            user {
+                ...CorpUserFields
+            }
+        }
+    }
+}
+
+fragment nonRecursiveTaskGroupFieldsWithoutActivities on TaskGroup {
+    urn
+    type
+    taskGroupId
+    lastIngested
+    info {
+        subject
+        taskGroupStatus
+        decision
+        decisionTimestamp
+        taskGroupType
+        conditionType
+        created {
+            time
+            actor
+        }
+        parentTaskGroup {
+            urn
+            type
+            ... on TaskGroup {
+                info {
+                    taskGroupType
+                }
+            }
+        }
+        rootTaskGroup {
+            urn
+            type
+            ... on TaskGroup {
+                info {
+                    taskGroupType
+                }
+            }
+        }
+        parentEntity {
+            urn
+            type
+        }
+        requestors {
+            ...CorpUserFields
+        }
+        relatedEntity {
+            urn
+            type
+        }
+        relatedEntities {
+            urn
+            type
+        }
+        details
+        approvedCount
+        totalCount
+    }
+}
+
+fragment taskGroupFields on TaskGroup {
+    urn
+    type
+    taskGroupId
+    lastIngested
+    info {
+        subject
+        taskGroupStatus
+        decision
+        decisionTimestamp
+        created {
+            time
+            actor
+        }
+        taskGroupType
+        conditionType
+        parentTaskGroup {
+            urn
+            type
+        }
+        rootTaskGroup {
+            urn
+            type
+            info {
+                taskGroupType
+                decision
+            }
+        }
+        parentEntity {
+            urn
+            type
+        }
+        requestors {
+            ...CorpUserFields
+        }
+        relatedEntity {
+            urn
+            type
+        }
+        relatedEntities {
+            urn
+            type
+        }
+        details
+        approvedCount
+        totalCount
+        lastModified {
+            time
+            actor
+        }
+    }
+    activity {
+        activities {
+            eventType
+            comment
+            userRole
+            AuditStamp {
+                time
+                actor
+            }
+            user {
+                ...CorpUserFields
+            }
+        }
+    }
+    children: relationships(input: { types: ["childOfTaskGroup"], direction: INCOMING, start: 0, count: 1000 }) {
+        relationships {
+            entity {
+                ... on Task {
+                    ...taskFields
+                }
+                ... on TaskGroup {
+                    ...nonRecursiveTaskGroupFields
+                }
+            }
+        }
+    }
+}
+
+fragment mlEnrichmentRunFieldsWithProposals on MLEnrichmentsRun {
+    urn
+    lastIngested
+    info {
+        proposalName
+        mlEnrichmentsRunJobStatus
+        proposalAttributeType
+        proposalRequestId
+        requestor {
+            ...CorpUserFields
+        }
+        lastModified {
+            actor
+            time
+        }
+        model {
+            urn
+            name
+            description
+            properties {
+                mlModelType
+            }
+            ownership {
+                ...ownershipFields
+            }
+        }
+    }
+    metadataProposals: relationships(input: { types: ["IsAssociatedWithEnrichmentRun"], direction: INCOMING, start: 0, count: 10000 }) {
+        relationships {
+            entity {
+                ...metadataProposalFields
+            }
+        }
+    }
+}
+
+fragment mlEnrichmentRunFields on MLEnrichmentsRun {
+    urn
+    lastIngested
+    info {
+        proposalName
+        mlEnrichmentsRunJobStatus
+        proposalAttributeType
+        proposalRequestId
+        requestor {
+            ...CorpUserFields
+        }
+        lastModified {
+            actor
+            time
+        }
+        model {
+            urn
+            name
+            description
+            ownership {
+                ...ownershipFields
+            }
+        }
+    }
+}
+
+fragment metadataProposalFields on MetadataProposal{
+    urn
+    metadataProposalId
+    lastIngested
+    info {
+        mlEnrichmentsRunUrn
+        entityUrn
+        entity {
+            ... on Dataset {
+                name
+            }
+        }
+        proposalStatus
+        existingValue
+        proposalValue
+        modifiedProposalValue
+        autoPredictionFlow
+    }
+}
+
+fragment dataCartFields on DataCart {
+    urn
+    type
+    dataProducts {
+        dataProducts {
+            urn
+            name
+            properties {
+                productName
+                briefDescription
+                uniqueId
+                productVersion
+            }
+            modalities {
+                ...nonRecursiveDataProductModalityFields
+            }
+        }
+    }
+    dataCartDataProducts {
+        productUniqueId
+        urn
+        productName
+        briefDescription
+        modalities {
+            ...nonRecursiveDataProductModalityFields
+        }
+    }
+}
+
+fragment DCAPProductFields on DataProduct {
+    urn
+    name
+    properties {
+        uniqueId
+        productVersion
+    }
+    modalities {
+        modalities {
+            datasets
+        }
+    }
+}
+

@@ -1,0 +1,13 @@
+query getSubscriptionsForDataProduct($uniqueId: String!, $input: SearchAcrossEntitiesInput!) {
+    getSubscriptionsForDataProduct(uniqueId: $uniqueId, input: $input) {
+        start
+        count
+        total
+        searchResults {
+            entity {
+                urn
+                ...dfSubscriptionFieldsOptimized
+            }
+        }
+    }
+}

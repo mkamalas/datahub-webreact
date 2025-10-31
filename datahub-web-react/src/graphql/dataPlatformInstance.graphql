@@ -1,0 +1,5 @@
+query getDataPlatformInstance($urn: String!) {
+    dataPlatformInstance(urn: $urn) {
+        ...dataPlatformInstanceFields
+    }
+}

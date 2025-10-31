@@ -1,0 +1,23 @@
+query getSubpackageCount($start: Int, $count: Int, $entityType: String) {
+    getSubpackageCount(start: $start, count: $count, entityType: $entityType) {
+        start
+        count
+        total
+        domains {
+            domain {
+                urn
+                properties {
+                    name
+                    description
+                }
+            }
+            subpackages {
+                count
+                subpackage {
+                    urn
+                    ...glossaryTerm
+                }
+            }
+        }
+    }
+}

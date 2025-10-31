@@ -1,0 +1,21 @@
+query getHcdpIdentity($urn: String!) {
+    hcdpIdentity(urn: $urn) {
+        ...hcdpIdentityFields
+    }
+}
+
+mutation updateHcdpIdentity($urn: String!, $input: HcdpIdentityUpdateInput!) {
+    updateHcdpIdentity(urn: $urn, input: $input)
+}
+
+mutation createHcdpIdentity($input: HcdpIdentityCreateInput!) {
+    createHcdpIdentity(input: $input)
+}
+
+mutation patchUserSubscriptionProvisioningStatus($urn: String!, $input: PatchUserSubscriptionProvisioningStatusInput!) {
+    patchUserSubscriptionProvisioningStatus(urn: $urn, input: $input)
+}
+
+mutation removeUserSubscriptionProvisioningStatus($urn: String!, $input: RemoveUserSubscriptionProvisioningStatusInput!) {
+    removeUserSubscriptionProvisioningStatus(urn: $urn, input: $input)
+}

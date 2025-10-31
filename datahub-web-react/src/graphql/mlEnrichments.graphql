@@ -1,0 +1,40 @@
+mutation updateMLEnrichmentsRun($urn: String!, $input: MLEnrichmentsRunUpdateInput!) {
+    updateMLEnrichmentsRun(urn: $urn, input: $input)
+
+}
+mutation updateMLEnrichmentsRunInfo($urn: String!, $input: MLEnrichmentsRunInfoUpdateInput!) {
+    updateMLEnrichmentsRunInfo(urn: $urn, input: $input)
+
+}
+mutation updateProposalsInfo($urn: String!, $input: ProposalsInfoUpdateInput!) {
+    updateProposalsInfo(urn: $urn, input: $input)
+
+}
+query getDatasetProposalAggregations($input: DatasetProposalAggregationInput!){
+    getDatasetProposalAggregations(input: $input){
+        datasetProposals {
+            datasetUrn
+            proposalFacets {
+                field
+                displayName
+                aggregations {
+                    count
+                    value
+                }
+            }
+        }
+    }
+}
+
+query getEnrichmentsByStatus($dsUrn: String!, $runStatus: String!, $start: Int, $count: Int){
+    getEnrichmentsByStatus(datasetUrn: $dsUrn, runStatus: $runStatus, start: $start, count: $count){
+        total
+        searchResults {
+            entity {
+                ... on MLEnrichmentsRun {
+                    ... mlEnrichmentRunFields
+                }
+            }
+        }
+    }
+}

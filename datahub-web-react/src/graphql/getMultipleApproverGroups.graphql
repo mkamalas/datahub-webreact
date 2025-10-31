@@ -1,0 +1,26 @@
+query getMultipleApproverGroups($input: SearchAcrossEntitiesInput!) {
+    search(input: $input) {
+        total
+        searchResults {
+            entity {
+            urn
+                ... on Task {
+                    info {
+                        details
+                        parentTaskGroup {
+                            urn
+                            info{
+                                relatedEntity{
+                                urn
+                                }
+                                relatedEntities{
+                                urn
+                                }
+                            }
+                        }
+                    } 
+                }
+            }
+        }
+    }
+}

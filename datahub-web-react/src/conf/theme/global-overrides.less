@@ -1,0 +1,82 @@
+element {
+    --primary-color: brown;
+}
+
+body {
+    margin: 0;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: rgba(193, 196, 208, 0);
+    border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(193, 196, 208, 0);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+*:hover::-webkit-scrollbar-track {
+    background: rgba(193, 196, 208, 0.3);
+}
+
+*:hover::-webkit-scrollbar-thumb {
+    background: rgba(193, 196, 208, 0.8);
+}
+
+.ant-modal-title {
+    font-weight: 700;
+}
+.ant-form-item-label {
+    font-weight: 600;
+}
+
+.ant-btn .anticon {
+    vertical-align: middle;
+    font-size: 16px;
+}
+
+.ant-tag {
+    &&& {
+        border-radius: 20px;
+        border-color: @gray-5;
+    }
+}
+
+.ant-checkbox {
+    &:not(.ant-checkbox-disabled) {
+        &.ant-checkbox-checked {
+            .ant-checkbox-inner {
+                border-color: @primary-color;
+            }
+        }
+        &:not(.ant-checkbox-checked) {
+            .ant-checkbox-inner {
+                border-color: @gray-7;
+            }
+        }
+    }
+}
+
+.search-filter-popover .ant-popover-inner-content {
+    padding: 0 !important;
+}
+
+.ant-message-notice-content {
+    padding: 0;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+.ant-message-notice-content .ant-message-loading {
+    background: white !important;
+}

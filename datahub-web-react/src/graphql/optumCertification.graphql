@@ -1,0 +1,3 @@
+mutation calculateCertificationScore($urn: String!, $certificationUrn: String!) {
+    calculateCertificationScore(urn: $urn, certificationUrn: $certificationUrn)
+}

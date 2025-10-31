@@ -1,0 +1,260 @@
+query getDomainSearchResults($input: SearchAcrossEntitiesInput!) {
+    search(input: $input) {
+        start
+        count
+        total
+        searchResults {
+            entity {
+               urn
+               type
+                ... on Domain {
+                    properties {
+                        name
+                        description
+                    }
+                    ownership {
+                        ...ownershipFields
+                    }
+                    parentDomains {
+                        ...parentDomainsFields
+                    }
+                }
+            }
+        }
+    }
+}
+
+query aggregateDataProductByDomain {
+  aggregateAcrossEntities(
+    input: {
+      query: "*",
+      types: [DATA_PRODUCT],
+      facets: "domains",
+      searchFlags: {
+        maxAggValues: 1000
+      },
+      orFilters: [
+        {
+          and: [
+            {
+              field: "productStatus",
+              values: ["DRAFT", "PENDING_APPROVAL", "DENIED"],
+              negated: true
+            },
+            {
+              field: "productAccess",
+              values: ["PRIVATE"],
+              negated: true
+            },
+            {
+              field: "latestVersion",
+              values: ["false"],
+              negated: true
+            }
+          ]
+        }
+      ]
+    }
+  ) {
+    facets {
+      field
+      aggregations {
+        count
+        value
+      }
+    }
+  }
+}
+
+query aggregateDataAssetByDomain {
+  aggregateAcrossEntities(
+    input: {
+      query: "*",
+      types: [DATA_ASSET],
+      facets: "domains",
+      searchFlags: {
+        maxAggValues: 1000
+      },
+      orFilters: [
+        {
+          and: [
+            {
+              field: "dataAssetStatus",
+              values: ["DRAFT", "PENDING_APPROVAL", "DENIED"],
+              negated: true
+            }
+          ]
+        }
+      ]
+    }
+  ) {
+    facets {
+      field
+      aggregations {
+        count
+        value
+      }
+    }
+  }
+}
+
+                
+
+query getDownloadAllLineageContainer($input: ScrollAcrossEntitiesInput!) {
+    scrollAcrossEntities(input: $input) {
+        count
+        total
+        nextScrollId
+        searchResults {
+            entity {
+                ... on Dataset {
+                    urn
+                    name
+                    container {
+                        urn
+                        properties {
+                            name
+                        }
+                    }
+                    fineGrainedLineages {
+                        upstreams {
+                            urn
+                            path
+                        }
+                        downstreams {
+                            urn
+                            path
+                        }
+                        transformOperation
+                    }
+                    upstreams: lineage(input: {direction: UPSTREAM, start: 0, count: 100}) {
+                        relationships {
+                            entity {
+                                ... on Dataset {
+                                    urn
+                                    name
+                                    container {
+                                        urn
+                                        properties {
+                                            name
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    downstreams: lineage(input: {direction: DOWNSTREAM, start: 0, count: 100}) {
+                        relationships {
+                            entity {
+                                ... on Dataset {
+                                    urn
+                                    name
+                                    container {
+                                        urn
+                                        properties {
+                                            name
+                                        }
+                                    }
+                                    fineGrainedLineages {
+                                        upstreams {
+                                            urn
+                                            path
+                                        }
+                                        downstreams {
+                                            urn
+                                            path
+                                        }
+                                        transformOperation
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+query getDownloadAllJoinContainer($input: ScrollAcrossEntitiesInput!) {
+  scrollAcrossEntities(input: $input) {
+    count
+    total
+    nextScrollId
+    searchResults {
+      entity {
+        urn
+        ... on Dataset {
+          erModelRelationships: relationships(
+            input: {types: ["ermodelrelationA", "ermodelrelationB"], direction: INCOMING, start: 0, count: 1000}
+          ) {
+            relationships {
+              entity {
+                ... on ERModelRelationship {
+                  urn
+                  id
+                  properties {
+                    name
+                    source {
+                      urn
+                      name
+                      container {
+                        urn
+                        properties {
+                          name
+                        }
+                      }
+                    }
+                    destination {
+                      urn
+                      name
+                      container {
+                        urn
+                        properties {
+                          name
+                        }
+                      }
+                    }
+                    relationshipFieldMappings {
+                      sourceField
+                      destinationField
+                    }
+                    cardinality
+                  }
+                  editableProperties {
+                    name
+                    description
+                  }
+                  ownership {
+                    owners {
+                      owner {
+                        ... on CorpUser {
+                          username
+                        }
+                        ... on CorpGroup {
+                          name
+                        }
+                      }
+                      type
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+query getEntitiesOptimized($urns: [String!]!) {
+    entities(urns: $urns) {
+        urn
+        type
+        ...searchResultsWithoutSchemaField
+        ... on SchemaFieldEntity {
+            ...entityField
+        }
+    }
+}
